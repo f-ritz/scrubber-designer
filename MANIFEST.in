@@ -1,0 +1,3 @@
+recursive-include src/scrubber_designer/data *.json
+recursive-include src/scrubber_designer/presentation/styles *.qss
+include README.md LICENSE docs/*.md

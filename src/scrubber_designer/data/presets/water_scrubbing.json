@@ -1,0 +1,65 @@
+{
+  "id": "water_scrubbing",
+  "name": "Water scrubbing of NH₃ / air (packed)",
+  "description": "Classic dilute ammonia absorption into water in a packed column — textbook NTU/HTU style.",
+  "system_type": "absorber",
+  "assumptions": [
+    "Dilute NH3 in air; isothermal 20 C, 1 atm.",
+    "Henry's law for NH3–water.",
+    "Packed column with specified HTU_OG = 0.6 m.",
+    "Design for 95% recovery; L/Lmin = 1.5."
+  ],
+  "correlations": [
+    "Colburn N_OG equation",
+    "Z = H_OG * N_OG",
+    "Kremser available as alternate method",
+    "L_min from rich-end pinch"
+  ],
+  "operating_ranges": {
+    "T_C": [10, 40],
+    "P_bar": [1, 2],
+    "y_NH3": [0.01, 0.08],
+    "recovery": [0.90, 0.99]
+  },
+  "property_package": { "model_type": "henry" },
+  "absorber": {
+    "name": "NH3 Water Scrubber",
+    "mode": "design",
+    "method": "ntu_htu",
+    "solute_id": "NH3",
+    "solvent_id": "H2O",
+    "recovery_target": 0.95,
+    "solvent_factor": 1.5,
+    "temperature_k": 293.15,
+    "pressure_pa": 101325,
+    "is_packed": true,
+    "packing": {
+      "packing_type": "pall_plastic",
+      "nominal_size_m": 0.025,
+      "htu_og_m": 0.6,
+      "hetp_m": 0.55,
+      "packing_factor_fp": 52
+    },
+    "flood_fraction": 0.65,
+    "gas_in": {
+      "name": "air_NH3",
+      "temperature_k": 293.15,
+      "pressure_pa": 101325,
+      "total_flow_kmol_h": 100.0,
+      "mole_fractions": { "NH3": 0.05, "AIR": 0.95 },
+      "phase": "vapor"
+    },
+    "liquid_in": {
+      "name": "water",
+      "temperature_k": 293.15,
+      "pressure_pa": 101325,
+      "total_flow_kmol_h": 200.0,
+      "mole_fractions": { "NH3": 0.0, "H2O": 1.0 },
+      "phase": "liquid"
+    }
+  },
+  "references": [
+    "Treybal, Mass-Transfer Operations — packed absorption examples",
+    "Geankoplis, Transport Processes and Separation Process Principles"
+  ]
+}

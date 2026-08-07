@@ -1,0 +1,55 @@
+{
+  "comment": "Solvent-specific Henry parameters. H in Pa for p=Hx. Amine values are EFFECTIVE engineering constants representing enhanced chemical solubility at lean/moderate loadings — not rigorous electrolyte VLE.",
+  "overrides": {
+    "H2S|H2O": {
+      "henry_href_pa": 5.43e8,
+      "henry_tref_k": 298.15,
+      "henry_dh_j_mol": -18000
+    },
+    "CO2|H2O": {
+      "henry_href_pa": 1.63e9,
+      "henry_tref_k": 298.15,
+      "henry_dh_j_mol": -19900
+    },
+    "SO2|H2O": {
+      "henry_href_pa": 4.0e6,
+      "henry_tref_k": 298.15,
+      "henry_dh_j_mol": -26000
+    },
+    "NH3|H2O": {
+      "henry_href_pa": 1.6e5,
+      "henry_tref_k": 298.15,
+      "henry_dh_j_mol": -34000
+    },
+    "H2S|MDEA": {
+      "henry_href_pa": 5000,
+      "henry_tref_k": 313.15,
+      "henry_dh_j_mol": -40000
+    },
+    "CO2|MDEA": {
+      "henry_href_pa": 8.0e4,
+      "henry_tref_k": 313.15,
+      "henry_dh_j_mol": -50000
+    },
+    "H2S|DEA": {
+      "henry_href_pa": 3000,
+      "henry_tref_k": 313.15,
+      "henry_dh_j_mol": -45000
+    },
+    "CO2|DEA": {
+      "henry_href_pa": 1.5e4,
+      "henry_tref_k": 313.15,
+      "henry_dh_j_mol": -70000
+    },
+    "H2S|MEA": {
+      "henry_href_pa": 2000,
+      "henry_tref_k": 313.15,
+      "henry_dh_j_mol": -50000
+    },
+    "CO2|MEA": {
+      "henry_href_pa": 8000,
+      "henry_tref_k": 313.15,
+      "henry_dh_j_mol": -85000
+    }
+  }
+}

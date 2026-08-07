@@ -1,0 +1,133 @@
+{
+  "id": "refinery_h2s_amine",
+  "name": "Refinery fuel gas H₂S amine absorber–stripper",
+  "description": "Classic MDEA selective H₂S removal from refinery fuel/sour gas with lean solvent regeneration.",
+  "system_type": "cascade",
+  "assumptions": [
+    "Dilute-to-moderate H2S in hydrocarbon fuel gas; Kremser equilibrium stages for absorber/stripper.",
+    "Effective Henry's law for H2S–MDEA (not full electrolyte/chemical absorption kinetics).",
+    "Constant molar overflow / dilute material balance on key solute.",
+    "Lean loading 0.01 mol/mol, rich max 0.40 mol/mol (typical MDEA window).",
+    "Absorber ~40 °C, 10 bar; regenerator ~120 °C, 2 bar.",
+    "Tray efficiency 50% for converting ideal stages to real trays.",
+    "Energy: heat of absorption + simplified reboiler/lean cooler (not rigorous enthalpies)."
+  ],
+  "correlations": [
+    "Kremser absorption/stripping factor method (Treybal; McCabe & Smith)",
+    "L_min from rich-end pinch; design L = 1.4 L_min equivalent via loading window",
+    "Eckert-style packing flood estimate for diameter helper",
+    "Henry temperature dependence (van't Hoff / NIST-style coefficients where available)"
+  ],
+  "operating_ranges": {
+    "absorber_T_C": [30, 50],
+    "absorber_P_bar": [5, 20],
+    "stripper_T_C": [110, 130],
+    "stripper_P_bar": [1.5, 2.5],
+    "H2S_in_mol_pct": [0.5, 5],
+    "recovery_target": [0.95, 0.999],
+    "lean_loading": [0.005, 0.02],
+    "rich_loading": [0.3, 0.5]
+  },
+  "property_package": {
+    "model_type": "henry"
+  },
+  "cascade": {
+    "name": "Refinery H2S MDEA Train",
+    "mode": "design",
+    "lean_loading": 0.01,
+    "rich_loading_max": 0.40,
+    "include_energy_balance": true,
+    "heat_exchanger_effectiveness": 0.7,
+    "sour_gas": {
+      "name": "refinery_fuel_gas",
+      "temperature_k": 313.15,
+      "pressure_pa": 1000000,
+      "total_flow_kmol_h": 500.0,
+      "mole_fractions": {
+        "H2S": 0.02,
+        "CO2": 0.01,
+        "H2": 0.15,
+        "CH4": 0.40,
+        "C2H6": 0.10,
+        "C3H8": 0.08,
+        "N2": 0.24
+      },
+      "phase": "vapor",
+      "carrier_ids": ["H2", "CH4", "C2H6", "C3H8", "N2"]
+    },
+    "absorber": {
+      "name": "H2S Absorber",
+      "mode": "design",
+      "method": "kremser",
+      "solute_id": "H2S",
+      "solvent_id": "MDEA",
+      "recovery_target": 0.995,
+      "solvent_factor": 1.4,
+      "temperature_k": 313.15,
+      "pressure_pa": 1000000,
+      "n_stages": 12,
+      "tray_efficiency": 0.5,
+      "is_packed": false,
+      "flood_fraction": 0.7,
+      "gas_in": {
+        "name": "sour_gas",
+        "temperature_k": 313.15,
+        "pressure_pa": 1000000,
+        "total_flow_kmol_h": 500.0,
+        "mole_fractions": {
+          "H2S": 0.02,
+          "CO2": 0.01,
+          "H2": 0.15,
+          "CH4": 0.40,
+          "C2H6": 0.10,
+          "C3H8": 0.08,
+          "N2": 0.24
+        },
+        "phase": "vapor"
+      },
+      "liquid_in": {
+        "name": "lean_MDEA",
+        "temperature_k": 313.15,
+        "pressure_pa": 1000000,
+        "total_flow_kmol_h": 100.0,
+        "mole_fractions": { "H2S": 0.0099, "MDEA": 0.9901 },
+        "phase": "liquid"
+      }
+    },
+    "stripper": {
+      "name": "MDEA Regenerator",
+      "mode": "design",
+      "method": "kremser",
+      "solute_id": "H2S",
+      "solvent_id": "MDEA",
+      "recovery_target": 0.95,
+      "strip_factor": 1.5,
+      "temperature_k": 393.15,
+      "pressure_pa": 200000,
+      "n_stages": 10,
+      "tray_efficiency": 0.5,
+      "is_packed": false,
+      "gas_in": {
+        "name": "steam",
+        "temperature_k": 393.15,
+        "pressure_pa": 200000,
+        "total_flow_kmol_h": 50.0,
+        "mole_fractions": { "H2O": 1.0 },
+        "phase": "vapor"
+      },
+      "liquid_in": {
+        "name": "rich_MDEA",
+        "temperature_k": 373.15,
+        "pressure_pa": 200000,
+        "total_flow_kmol_h": 100.0,
+        "mole_fractions": { "H2S": 0.25, "MDEA": 0.75 },
+        "phase": "liquid"
+      }
+    }
+  },
+  "references": [
+    "GPSA Engineering Data Book — Amine treating",
+    "Kohl & Nielsen, Gas Purification, 5th ed.",
+    "Treybal, Mass-Transfer Operations — Kremser method"
+  ]
+}

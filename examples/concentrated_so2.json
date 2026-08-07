@@ -1,0 +1,188 @@
+{
+  "format": "scrubber-designer-project",
+  "version": 1,
+  "name": "Moderately concentrated SO\u2082\u2013water absorber",
+  "description": "Stage-by-stage material balance for ~10% SO2 in air absorbed into water \u2014 demonstrates non-dilute solver.",
+  "unit_system": "SI",
+  "system_type": "absorber",
+  "absorber": {
+    "name": "SO2 Absorber (concentrated)",
+    "mode": "rating",
+    "method": "stage_by_stage",
+    "solute_id": "SO2",
+    "solvent_id": "H2O",
+    "gas_in": {
+      "name": "SO2_air",
+      "temperature_k": 293.15,
+      "pressure_pa": 101325.0,
+      "total_flow_kmol_h": 100.0,
+      "mole_fractions": {
+        "SO2": 0.1,
+        "AIR": 0.9
+      },
+      "total_flow_kg_h": null,
+      "phase": "vapor",
+      "carrier_ids": [],
+      "notes": ""
+    },
+    "liquid_in": {
+      "name": "water",
+      "temperature_k": 293.15,
+      "pressure_pa": 101325.0,
+      "total_flow_kmol_h": 400.0,
+      "mole_fractions": {
+        "SO2": 0.0,
+        "H2O": 1.0
+      },
+      "total_flow_kg_h": null,
+      "phase": "liquid",
+      "carrier_ids": [],
+      "notes": ""
+    },
+    "recovery_target": 0.9,
+    "outlet_mole_fraction_target": null,
+    "n_stages": 8,
+    "packing_height_m": null,
+    "diameter_m": null,
+    "liquid_rate_kmol_h": 400.0,
+    "solvent_factor": 1.5,
+    "temperature_k": 293.15,
+    "pressure_pa": 101325.0,
+    "is_packed": false,
+    "packing": {
+      "packing_type": "pall_metal",
+      "nominal_size_m": 0.025,
+      "specific_area_m2_m3": 200.0,
+      "void_fraction": 0.94,
+      "packing_factor_fp": 40.0,
+      "hetp_m": null,
+      "htu_og_m": null,
+      "htu_ol_m": null,
+      "capacity_parameter": 1.0
+    },
+    "tray_type": "valve",
+    "tray_efficiency": 0.6,
+    "flood_fraction": 0.7,
+    "notes": ""
+  },
+  "stripper": null,
+  "cascade": null,
+  "property_package": null,
+  "custom_components": [],
+  "notes": "",
+  "created_utc": "2026-08-07T19:48:53.794727+00:00",
+  "modified_utc": "2026-08-07T19:48:53.794727+00:00",
+  "results": {
+    "success": true,
+    "messages": [
+      "Stage-by-stage absorber: N=8, recovery=12.1542%, y_out=0.08893"
+    ],
+    "warnings": [],
+    "method": "stage_by_stage",
+    "mode": "rating",
+    "recovery": 0.12154158036884226,
+    "n_stages": 8.0,
+    "n_stages_actual": 8,
+    "absorption_factor": 0.12117339177789829,
+    "stripping_factor": null,
+    "m_equilibrium_slope": 33.01054745856829,
+    "gas_in_kmol_h": 100.0,
+    "gas_out_kmol_h": 98.78458420000483,
+    "liquid_in_kmol_h": 400.0,
+    "liquid_out_kmol_h": 401.21541579617843,
+    "l_min_kmol_h": null,
+    "v_min_kmol_h": null,
+    "y_in": 0.1,
+    "y_out": 0.08892667077006483,
+    "x_in": 0.0,
+    "x_out": 0.0030293347372172263,
+    "ntu_og": null,
+    "ntu_ol": null,
+    "htu_og_m": null,
+    "htu_ol_m": null,
+    "packing_height_m": 2.8,
+    "heat_of_absorption_w": -16880.77505122809,
+    "reboiler_duty_w": null,
+    "condenser_duty_w": null,
+    "profile": {
+      "stage_or_z": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0
+      ],
+      "y": [
+        0.08892667077006483,
+        0.08892667077006483,
+        0.09878380409796716,
+        0.09986654457528382,
+        0.0999853573250987,
+        0.09999839361371028,
+        0.09999982395488019,
+        0.09999998089171636,
+        0.09999999811079868
+      ],
+      "x": [
+        0.0,
+        0.0026938865803138867,
+        0.0029924921492145984,
+        0.0030252919829329983,
+        0.003028891218821883,
+        0.003029286131631892,
+        0.003029329461451624,
+        0.003029334215593593,
+        0.0030293347372172263
+      ],
+      "y_eq": [
+        0.0,
+        0.0889266708074518,
+        0.09878380411104153,
+        0.0998665445786359,
+        0.09998535732576053,
+        0.09999839361381732,
+        0.09999982395488796,
+        0.09999998089171705,
+        0.09999999811079875
+      ],
+      "temperature_k": []
+    },
+    "operating_line_x": [
+      0.0,
+      0.0030293347372172263
+    ],
+    "operating_line_y": [
+      0.08892667077006483,
+      0.1
+    ],
+    "equilibrium_line_x": [
+      0,
+      0.0033332682109389494
+    ],
+    "equilibrium_line_y": [
+      0,
+      0.11003300846933721
+    ],
+    "hydraulics": {
+      "diameter_m": 0.7884277838873747,
+      "flood_velocity_m_s": 1.9552090939193,
+      "operating_velocity_m_s": 1.36864636574351,
+      "flood_fraction": 0.7,
+      "pressure_drop_pa_per_m": 250.0,
+      "total_pressure_drop_pa": 700.0,
+      "packing_height_m": 2.8,
+      "hetp_m": 0.35,
+      "notes": "Preliminary Eckert-style estimate; Fp=40.0, \u03c1G=1.35 kg/m\u00b3. Validate with vendor software for detailed design."
+    },
+    "metrics": {
+      "n_real_trays": 13.333333333333334,
+      "m": 33.01054745856829,
+      "L_kmol_h": 400.0,
+      "G_kmol_h": 100.0
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "concentrated_so2",
+  "name": "Moderately concentrated SO₂–water absorber",
+  "description": "Stage-by-stage material balance for ~10% SO2 in air absorbed into water — demonstrates non-dilute solver.",
+  "system_type": "absorber",
+  "assumptions": [
+    "SO2 mole fraction ~10% — constant molar overflow is approximate; use stage-by-stage.",
+    "Equilibrium via Henry's law for SO2–water (moderately soluble).",
+    "Isothermal 20 C, 1 atm.",
+    "Rating with N=8 equilibrium stages; liquid rate specified.",
+    "Real SO2 absorbers may use alkali; this is a physical-absorption teaching case."
+  ],
+  "correlations": [
+    "Stage-by-stage equilibrium stage solver with variable total flows",
+    "Henry SO2–H2O",
+    "Hydraulic flood diameter estimate"
+  ],
+  "operating_ranges": {
+    "T_C": [15, 40],
+    "y_SO2": [0.05, 0.20],
+    "stages": [5, 15]
+  },
+  "property_package": { "model_type": "henry" },
+  "absorber": {
+    "name": "SO2 Absorber (concentrated)",
+    "mode": "rating",
+    "method": "stage_by_stage",
+    "solute_id": "SO2",
+    "solvent_id": "H2O",
+    "recovery_target": 0.90,
+    "n_stages": 8,
+    "liquid_rate_kmol_h": 400.0,
+    "temperature_k": 293.15,
+    "pressure_pa": 101325,
+    "is_packed": false,
+    "tray_efficiency": 0.6,
+    "gas_in": {
+      "name": "SO2_air",
+      "temperature_k": 293.15,
+      "pressure_pa": 101325,
+      "total_flow_kmol_h": 100.0,
+      "mole_fractions": { "SO2": 0.10, "AIR": 0.90 },
+      "phase": "vapor"
+    },
+    "liquid_in": {
+      "name": "water",
+      "temperature_k": 293.15,
+      "pressure_pa": 101325,
+      "total_flow_kmol_h": 400.0,
+      "mole_fractions": { "SO2": 0.0, "H2O": 1.0 },
+      "phase": "liquid"
+    }
+  },
+  "references": [
+    "Treybal — concentrated absorption discussion",
+    "Sander, Compilation of Henry's law constants (SO2)"
+  ]
+}

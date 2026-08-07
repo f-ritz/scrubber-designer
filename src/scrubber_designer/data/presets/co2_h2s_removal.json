@@ -1,0 +1,112 @@
+{
+  "id": "co2_h2s_removal",
+  "name": "Generic CO₂/H₂S amine removal (DEA)",
+  "description": "Bulk CO2 and H2S removal from natural gas with aqueous DEA — absorber design case.",
+  "system_type": "cascade",
+  "assumptions": [
+    "Key solute modeled as CO2 (bulk acid gas); H2S present but secondary in this case.",
+    "Effective Henry CO2–DEA for dilute/moderate loadings.",
+    "Design recovery 99% of CO2 from feed gas.",
+    "Absorber 40 C, 50 bar; stripper 120 C, 2 bar."
+  ],
+  "correlations": [
+    "Kremser method",
+    "Loading-based circulation estimate",
+    "Simplified energy balance"
+  ],
+  "operating_ranges": {
+    "absorber_T_C": [35, 55],
+    "absorber_P_bar": [30, 70],
+    "CO2_in_mol_pct": [2, 15],
+    "recovery": [0.90, 0.995]
+  },
+  "property_package": { "model_type": "henry" },
+  "cascade": {
+    "name": "CO2/H2S DEA Train",
+    "mode": "design",
+    "lean_loading": 0.05,
+    "rich_loading_max": 0.40,
+    "include_energy_balance": true,
+    "sour_gas": {
+      "name": "natural_gas",
+      "temperature_k": 313.15,
+      "pressure_pa": 5000000,
+      "total_flow_kmol_h": 1000.0,
+      "mole_fractions": {
+        "CO2": 0.05,
+        "H2S": 0.005,
+        "CH4": 0.85,
+        "C2H6": 0.05,
+        "N2": 0.045
+      },
+      "phase": "vapor"
+    },
+    "absorber": {
+      "name": "Acid Gas Absorber",
+      "mode": "design",
+      "method": "kremser",
+      "solute_id": "CO2",
+      "solvent_id": "DEA",
+      "recovery_target": 0.99,
+      "solvent_factor": 1.5,
+      "temperature_k": 313.15,
+      "pressure_pa": 5000000,
+      "n_stages": 15,
+      "tray_efficiency": 0.45,
+      "gas_in": {
+        "name": "NG_feed",
+        "temperature_k": 313.15,
+        "pressure_pa": 5000000,
+        "total_flow_kmol_h": 1000.0,
+        "mole_fractions": {
+          "CO2": 0.05,
+          "H2S": 0.005,
+          "CH4": 0.85,
+          "C2H6": 0.05,
+          "N2": 0.045
+        },
+        "phase": "vapor"
+      },
+      "liquid_in": {
+        "name": "lean_DEA",
+        "temperature_k": 313.15,
+        "pressure_pa": 5000000,
+        "total_flow_kmol_h": 200.0,
+        "mole_fractions": { "CO2": 0.0476, "DEA": 0.9524 },
+        "phase": "liquid"
+      }
+    },
+    "stripper": {
+      "name": "DEA Regenerator",
+      "mode": "design",
+      "method": "kremser",
+      "solute_id": "CO2",
+      "solvent_id": "DEA",
+      "recovery_target": 0.90,
+      "strip_factor": 1.4,
+      "temperature_k": 393.15,
+      "pressure_pa": 200000,
+      "n_stages": 12,
+      "gas_in": {
+        "name": "steam",
+        "temperature_k": 393.15,
+        "pressure_pa": 200000,
+        "total_flow_kmol_h": 80.0,
+        "mole_fractions": { "H2O": 1.0 },
+        "phase": "vapor"
+      },
+      "liquid_in": {
+        "name": "rich_DEA",
+        "temperature_k": 380.0,
+        "pressure_pa": 200000,
+        "total_flow_kmol_h": 200.0,
+        "mole_fractions": { "CO2": 0.28, "DEA": 0.72 },
+        "phase": "liquid"
+      }
+    }
+  },
+  "references": [
+    "Kohl & Nielsen, Gas Purification",
+    "GPSA Engineering Data Book"
+  ]
+}
