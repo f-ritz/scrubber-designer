@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "ScrubberDesigner/1.0.0": {
+        "dependencies": {
+          "ScrubberDesigner.Domain": "1.0.0"
+        },
+        "runtime": {
+          "ScrubberDesigner.dll": {}
+        }
+      },
+      "ScrubberDesigner.Domain/1.0.0": {
+        "runtime": {
+          "ScrubberDesigner.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "ScrubberDesigner/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ScrubberDesigner.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

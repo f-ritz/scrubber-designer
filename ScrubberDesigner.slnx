@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ScrubberDesigner.App/ScrubberDesigner.App.csproj" />
+    <Project Path="src/ScrubberDesigner.Domain/ScrubberDesigner.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ScrubberDesigner.Tests/ScrubberDesigner.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,9 @@
+C:\Users\Fritz\Desktop\code-projects\scrubber-designer\src\ScrubberDesigner.Domain\bin\Release\net10.0\ScrubberDesigner.Domain.deps.json
+C:\Users\Fritz\Desktop\code-projects\scrubber-designer\src\ScrubberDesigner.Domain\bin\Release\net10.0\ScrubberDesigner.Domain.dll
+C:\Users\Fritz\Desktop\code-projects\scrubber-designer\src\ScrubberDesigner.Domain\obj\Release\net10.0\ScrubberDesigner.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Fritz\Desktop\code-projects\scrubber-designer\src\ScrubberDesigner.Domain\obj\Release\net10.0\ScrubberDesigner.Domain.AssemblyInfoInputs.cache
+C:\Users\Fritz\Desktop\code-projects\scrubber-designer\src\ScrubberDesigner.Domain\obj\Release\net10.0\ScrubberDesigner.Domain.AssemblyInfo.cs
+C:\Users\Fritz\Desktop\code-projects\scrubber-designer\src\ScrubberDesigner.Domain\obj\Release\net10.0\ScrubberDesigner.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Fritz\Desktop\code-projects\scrubber-designer\src\ScrubberDesigner.Domain\obj\Release\net10.0\ScrubberDesigner.Domain.dll
+C:\Users\Fritz\Desktop\code-projects\scrubber-designer\src\ScrubberDesigner.Domain\obj\Release\net10.0\refint\ScrubberDesigner.Domain.dll
+C:\Users\Fritz\Desktop\code-projects\scrubber-designer\src\ScrubberDesigner.Domain\obj\Release\net10.0\ref\ScrubberDesigner.Domain.dll

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>..\..\assets\icon.ico</ApplicationIcon>
+    <AssemblyName>ScrubberDesigner</AssemblyName>
+    <Product>Scrubber Designer</Product>
+    <Version>1.0.0</Version>
+    <Authors>Fritz</Authors>
+    <Description>Gas absorption and stripping calculation tool</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ScrubberDesigner.Domain\ScrubberDesigner.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\assets\icon.ico" Link="Assets\icon.ico" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\assets\icon.ico')" />
+  </ItemGroup>
+
+</Project>

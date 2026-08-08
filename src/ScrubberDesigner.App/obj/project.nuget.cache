@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "/T9H61Kd5pI=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Fritz\\Desktop\\code-projects\\scrubber-designer\\src\\ScrubberDesigner.App\\ScrubberDesigner.App.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Fritz\\.nuget\\packages\\microsoft.net.illink.tasks\\10.0.10\\microsoft.net.illink.tasks.10.0.10.nupkg.sha512",
+    "C:\\Users\\Fritz\\.nuget\\packages\\microsoft.netcore.app.runtime.win-x64\\10.0.10\\microsoft.netcore.app.runtime.win-x64.10.0.10.nupkg.sha512",
+    "C:\\Users\\Fritz\\.nuget\\packages\\microsoft.windowsdesktop.app.runtime.win-x64\\10.0.10\\microsoft.windowsdesktop.app.runtime.win-x64.10.0.10.nupkg.sha512",
+    "C:\\Users\\Fritz\\.nuget\\packages\\microsoft.aspnetcore.app.runtime.win-x64\\10.0.10\\microsoft.aspnetcore.app.runtime.win-x64.10.0.10.nupkg.sha512"
+  ],
+  "logs": []
+}
