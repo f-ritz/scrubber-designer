@@ -1,1 +1,1 @@
-Compare preliminary tray and packed designs with editable capacity, pressure loss and packing inputs.
+Estimate liquid temperature changes, isothermal duty and cooling water from supplied solution heats. Compare recovery at adjacent stage counts.

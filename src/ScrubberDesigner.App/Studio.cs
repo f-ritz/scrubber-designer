@@ -17,6 +17,7 @@ public class FeedRow {
  public double Liquid{get;set;}
  public bool Transfer{get;set;}
  public string Table{get;set;}="";
+ public double HeatKJMol{get;set;}
  public double HenryPa{get;set;}
  public double Slope{get;set;}=1;
 }
@@ -78,6 +79,8 @@ public class Studio:Window {
  Field("Packing HETP (m)","0.55");
  Field("Packing factor","40");
  Field("Liquid viscosity (Pa s)","0.001");
+ Field("Liquid Cp (kJ/kg/K)","4.18");
+ Field("Utility water rise (K)","10");
  Tab("Profiles",graph);
  results=new TabItem{Header="Report",Content=report};tabs.Items.Add(results);
  }
@@ -102,12 +105,26 @@ public class Studio:Window {
  var curves=new List<Controls.XyPlot.Series>();
  var colors=new[]{System.Windows.Media.Brushes.Teal,System.Windows.Media.Brushes.OrangeRed,System.Windows.Media.Brushes.SlateBlue};
  double gasSum=0,liquidSum=0;
+ var heat=new double[(int)n];
  foreach(var r in active){
  if(!double.IsFinite(r.HenryPa)||r.HenryPa<0|| (method.SelectedIndex==0?r.Gas:r.Liquid)<=0)throw new Exception("Check feed and Henry pressure for "+r.Chemical);
  var result=Contact.Rate(g,l,r.Gas/g,r.Liquid/l,(int)n,Contact.Inverse(r.Table,r.HenryPa>0?r.HenryPa/p:r.Slope),method.SelectedIndex==1);
  gasSum+=result.YOut;liquidSum+=result.XOut;
  lines.Add($"\n{r.Chemical}   Recovery {result.Recovery:P4}   Gas outlet {result.YOut:G8}   Liquid outlet {result.XOut:G8}   Balance error {result.Metrics["residual"]:G4} kmol/h");
  var a=result.Profile;
+ double previous=r.Liquid;
+ for(int i=0;i<n;i++){
+ double now=(l-r.Liquid)*a.X[i]/(1-a.X[i]);
+ heat[i]-=(now-previous)*1000*r.HeatKJMol;
+ previous=now;
+ }
+ lines.Add("Sensitivity • equilibrium stages and recovery");
+ foreach(int count in new[]{(int)n-1,(int)n,(int)n+1}.Where(k=>k>=1&&k<=500)){
+ try{
+ var trial=Contact.Rate(g,l,r.Gas/g,r.Liquid/l,count,Contact.Inverse(r.Table,r.HenryPa>0?r.HenryPa/p:r.Slope),method.SelectedIndex==1);
+ lines.Add($"{count} stages   {trial.Recovery:P5}");
+ }catch(InvalidOperationException){lines.Add($"{count} stages   unavailable");}
+ }
  curves.Add(new(){X=a.StageOrZ,Y=a.Y,Label=r.Chemical,Stroke=colors[curves.Count%3]});
  lines.Add("Stage      Gas y       Liquid x");
  for(int i=0;i<n;i++)lines.Add($"{i+1,5}   {a.Y[i],14:G8}   {a.X[i],14:G8}");
@@ -132,6 +149,19 @@ public class Studio:Window {
  var diameter=Math.Sqrt(4*volume/(Math.PI*area*flood*cs*Math.Sqrt((rho-density)/density)));
  var h=Hydraulics.Estimate(g,l,mw,feed.Sum(x=>x.Liquid*x.MW)/l,temp,p,new PackingSpec{HetpM=hetp,PackingFactorFp=fp},flood,n*hetp,null,null,rho,mu);
  lines.Add($"\nPreliminary alternatives at inlet loads • confirm peak traffic separately\nTrays {trays}   Diameter {diameter:F3} m   Active height {(trays-1)*spacing:F3} m   Loss {trays*trayDrop/1000:F3} kPa\nPacking diameter {h.DiameterM:F3} m   Bed {h.PackingHeightM:F3} m   Loss {h.TotalPressureDropPa/1000:F3} kPa   Flood {h.FloodFraction:P1}");
+ var cp=Read("Liquid Cp (kJ/kg/K)");
+ var dt=Read("Utility water rise (K)");
+ if(cp<=0||dt<=0)throw new Exception("Check heat capacity and utility rise.");
+ if(active.All(x=>double.IsFinite(x.HeatKJMol)&&x.HeatKJMol!=0)){
+ double cumulative=0;
+ lines.Add("\nUncoupled liquid-only estimate • constant inlet heat capacity flow • negative heat of solution is exothermic");
+ for(int i=0;i<n;i++){
+ cumulative+=heat[i];
+ var t=temp+cumulative/(cp*feed.Sum(x=>x.Liquid*x.MW));
+ lines.Add($"Stage {i+1}: adiabatic liquid {t:F4} K   heat released {heat[i]/3600:G6} kW");
+ }
+ lines.Add($"Isothermal heat removal (+) or addition (−) {cumulative/3600:G6} kW   Cooling water {Math.Max(0,cumulative)/(4.184*dt):G6} kg/h");
+ }else lines.Add("Thermal estimate disabled. Enter signed HeatKJMol for every transferring component.");
  graph.SetData(curves,"Gas composition","Stage from top","Mole fraction");
  return string.Join(Environment.NewLine,lines);
  }
