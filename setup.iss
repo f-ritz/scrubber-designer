@@ -2,7 +2,7 @@
 AppId=FritzWolfram.ScrubberDesigner
 AppName=Scrubber Designer
 AppPublisher=Fritz Wolfram
-AppVersion={#Ver}
+AppVersion={#ScrubVersion}
 DefaultDirName={localappdata}\Programs\Scrubber Designer
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible

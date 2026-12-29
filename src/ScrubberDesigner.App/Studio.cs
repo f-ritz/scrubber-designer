@@ -16,6 +16,8 @@ public class FeedRow {
  public double Gas{get;set;}
  public double Liquid{get;set;}
  public bool Transfer{get;set;}
+ public string Table{get;set;}="";
+ public double HenryPa{get;set;}
  public double Slope{get;set;}=1;
 }
 public class Studio:Window {
@@ -64,6 +66,7 @@ public class Studio:Window {
  grid.ItemsSource=feed;page.Children.Add(grid);
  Tab("Feed",page);Tab("Settings",new ScrollViewer{Content=spec});
  Field("Equilibrium stages","5");Field("Pressure (bar abs)","2.0265");Field("Temperature (K)","298.15");
+ spec.Children.Add(new TextBlock{Text="Use a slope, Henry pressure in Pa at the specified temperature, or an equilibrium table.\nTable format is x,y pairs separated by semicolons, starting at 0,0. Tables take precedence."});
  results=new TabItem{Header="Report",Content=report};tabs.Items.Add(results);
  }
  readonly TabItem results;
@@ -79,8 +82,10 @@ public class Studio:Window {
  var g=feed.Sum(r=>r.Gas);var l=feed.Sum(r=>r.Liquid);var n=Read("Equilibrium stages");
  if(!(g>0&&l>0&&n>=1&&n<=500&&n==Math.Truncate(n))||feed.Any(r=>r.MW<=0||r.Gas<0||r.Liquid<0||!double.IsFinite(r.MW+r.Gas+r.Liquid)||string.IsNullOrWhiteSpace(r.Chemical))||feed.Select(r=>r.Chemical.ToUpperInvariant()).Distinct().Count()!=feed.Count)throw new Exception("Check names, flows, MW and whole stages.");
  var r=feed.Single(x=>x.Transfer);
- var result=method.SelectedIndex==0?Kremser.Absorber(g,l,r.Gas/g,r.Liquid/l,r.Slope,n):Kremser.Stripper(l,g,r.Liquid/l,r.Gas/g,r.Slope,n);
- return ScrubberDesigner.Domain.Services.ReportFormatter.Format(result);
+ double p=Read("Pressure (bar abs)")*1e5;
+ if(p<=0||Read("Temperature (K)")<=0||r.HenryPa<0)throw new Exception("Check operating conditions.");
+ var result=Contact.Rate(g,l,r.Gas/g,r.Liquid/l,(int)n,Contact.Inverse(r.Table,r.HenryPa>0?r.HenryPa/p:r.Slope),method.SelectedIndex==1);
+ return $"{r.Chemical}   Recovery {result.Recovery:P4}   Gas outlet {result.YOut:G8}   Liquid outlet {result.XOut:G8}   Balance error {result.Metrics["residual"]:G4} kmol/h";
  }
  public void Test(){if(library.Count<70000||Run().Length==0)throw new Exception("Workspace failed");}
 }

@@ -1,1 +1,1 @@
-Add a component flow grid, offline chemical search and workspace projects.
+Support equilibrium tables and Henry pressure inputs with solute-free stage balances.

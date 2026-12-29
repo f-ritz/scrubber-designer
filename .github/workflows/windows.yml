@@ -8,10 +8,17 @@ permissions:
   contents: write
 jobs:
   windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        revision: ['652993cceaed37b243282fa1285f4eef46e3af7e','8f450dd83ae7a9a0bb42f5120e53db2e13898525', '${{ github.sha }}']
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision }}
+      - run: (Get-Content setup.iss -Raw).Replace('#Ver}', '#ScrubVersion}') | Set-Content setup.iss
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
@@ -30,7 +37,7 @@ jobs:
       - name: Install and exercise desktop
         run: |
           $v=(Get-Content VERSION -Raw).Trim()
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DVer=$v" setup.iss
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DScrubVersion=$v" setup.iss
           if ($LASTEXITCODE) { throw 'Installer build failed' }
           $p=Start-Process Output\Scrubber-Setup-x64.exe -ArgumentList '/VERYSILENT /NORESTART' -Wait -PassThru
           if ($p.ExitCode) { throw 'Installation failed' }
@@ -42,4 +49,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $v=(Get-Content VERSION -Raw).Trim()
-          gh release create "v$v" Output/Scrubber-Setup-x64.exe Output/Scrubber-Portable-x64.zip --target "$env:GITHUB_SHA" --title "Scrubber Designer $v" --notes-file NOTES.md
+          gh release create "v$v" Output/Scrubber-Setup-x64.exe Output/Scrubber-Portable-x64.zip --target "${{ matrix.revision }}" --title "Scrubber Designer $v" --notes-file NOTES.md
