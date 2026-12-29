@@ -21,6 +21,7 @@ public class FeedRow {
  public double Slope{get;set;}=1;
 }
 public class Studio:Window {
+ readonly Controls.XyPlot graph=new();
  readonly DataGrid grid=new(){AutoGenerateColumns=true,CanUserAddRows=true,CanUserDeleteRows=true,MinHeight=175};
  readonly TextBox report=new(){IsReadOnly=true,AcceptsReturn=true,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto};
  readonly Dictionary<string,TextBox> fields=new();
@@ -67,6 +68,7 @@ public class Studio:Window {
  Tab("Feed",page);Tab("Settings",new ScrollViewer{Content=spec});
  Field("Equilibrium stages","5");Field("Pressure (bar abs)","2.0265");Field("Temperature (K)","298.15");
  spec.Children.Add(new TextBlock{Text="Use a slope, Henry pressure in Pa at the specified temperature, or an equilibrium table.\nTable format is x,y pairs separated by semicolons, starting at 0,0. Tables take precedence."});
+ Tab("Profiles",graph);
  results=new TabItem{Header="Report",Content=report};tabs.Items.Add(results);
  }
  readonly TabItem results;
@@ -81,11 +83,28 @@ public class Studio:Window {
  public string Run(){
  var g=feed.Sum(r=>r.Gas);var l=feed.Sum(r=>r.Liquid);var n=Read("Equilibrium stages");
  if(!(g>0&&l>0&&n>=1&&n<=500&&n==Math.Truncate(n))||feed.Any(r=>r.MW<=0||r.Gas<0||r.Liquid<0||!double.IsFinite(r.MW+r.Gas+r.Liquid)||string.IsNullOrWhiteSpace(r.Chemical))||feed.Select(r=>r.Chemical.ToUpperInvariant()).Distinct().Count()!=feed.Count)throw new Exception("Check names, flows, MW and whole stages.");
- var r=feed.Single(x=>x.Transfer);
+ var active=feed.Where(x=>x.Transfer).ToArray();
+ if(active.Length==0)throw new Exception("Check Transfer for at least one component.");
+ if(active.Length>1&&(active.Sum(x=>x.Gas)/g>.01||active.Sum(x=>x.Liquid)/l>.01))throw new Exception("Multiple independent solutes require dilute feeds (at most 1% total per phase).");
  double p=Read("Pressure (bar abs)")*1e5;
- if(p<=0||Read("Temperature (K)")<=0||r.HenryPa<0)throw new Exception("Check operating conditions.");
+ if(p<=0||Read("Temperature (K)")<=0)throw new Exception("Check operating conditions.");
+ var lines=new List<string>{ $"Gas {g:G7} kmol/h   Liquid {l:G7} kmol/h   {n} stages",active.Length>1?"Independent dilute solutes • check outlet dilution":"Single solute • invariant carrier and solvent"};
+ var curves=new List<Controls.XyPlot.Series>();
+ var colors=new[]{System.Windows.Media.Brushes.Teal,System.Windows.Media.Brushes.OrangeRed,System.Windows.Media.Brushes.SlateBlue};
+ double gasSum=0,liquidSum=0;
+ foreach(var r in active){
+ if(!double.IsFinite(r.HenryPa)||r.HenryPa<0|| (method.SelectedIndex==0?r.Gas:r.Liquid)<=0)throw new Exception("Check feed and Henry pressure for "+r.Chemical);
  var result=Contact.Rate(g,l,r.Gas/g,r.Liquid/l,(int)n,Contact.Inverse(r.Table,r.HenryPa>0?r.HenryPa/p:r.Slope),method.SelectedIndex==1);
- return $"{r.Chemical}   Recovery {result.Recovery:P4}   Gas outlet {result.YOut:G8}   Liquid outlet {result.XOut:G8}   Balance error {result.Metrics["residual"]:G4} kmol/h";
+ gasSum+=result.YOut;liquidSum+=result.XOut;
+ lines.Add($"\n{r.Chemical}   Recovery {result.Recovery:P4}   Gas outlet {result.YOut:G8}   Liquid outlet {result.XOut:G8}   Balance error {result.Metrics["residual"]:G4} kmol/h");
+ var a=result.Profile;
+ curves.Add(new(){X=a.StageOrZ,Y=a.Y,Label=r.Chemical,Stroke=colors[curves.Count%3]});
+ lines.Add("Stage      Gas y       Liquid x");
+ for(int i=0;i<n;i++)lines.Add($"{i+1,5}   {a.Y[i],14:G8}   {a.X[i],14:G8}");
+ }
+ if(active.Length>1&&Math.Max(gasSum,liquidSum)>.01)throw new Exception("Outlet exceeds dilute multisolute limits.");
+ graph.SetData(curves,"Gas composition","Stage from top","Mole fraction");
+ return string.Join(Environment.NewLine,lines);
  }
  public void Test(){if(library.Count<70000||Run().Length==0)throw new Exception("Workspace failed");}
 }

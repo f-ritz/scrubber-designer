@@ -1,1 +1,1 @@
-Support equilibrium tables and Henry pressure inputs with solute-free stage balances.
+Rate multiple independent dilute solutes, plot calculated gas profiles and report stage compositions and balance residuals.
