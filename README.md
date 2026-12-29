@@ -1,73 +1,39 @@
 # Scrubber Designer
 
-**Windows desktop app for gas absorption and stripping calculations** — C# / .NET / WPF.
+Windows x64 desktop application for preliminary gas absorption and stripping calculations. [Get the installer or portable ZIP](https://github.com/f-ritz/scrubber-designer/releases/latest).
 
-Supports absorber-only, stripper-only, and combined absorber–stripper trains (lean solvent regeneration) for dilute and moderately concentrated systems, with industrial presets for H₂S/CO₂ amine treating and textbook water-scrubbing cases.
+## First calculation
 
-## Stack
+1. Open **Design workspace** and click **Calculate** for the included chloroform and water example. Review the report and gas profile.
+2. On **Feed**, search by chemical name, formula or CAS number and add each component. Gas and Liquid are component rates in kmol/h. MW is kg/kmol. Check Transfer for solutes. Delete unwanted rows using the row selector and Delete key.
+3. Enter a slope (y* / x), a Henry pressure in Pa at the operating temperature, or an equilibrium table. A table overrides Henry pressure, which overrides slope. Use mole fractions and decimal points, e.g. `0,0;0.001,0.002;0.003,0.005`. The offline chemicals catalog supplies identities and molecular weights only.
+4. Choose absorber, stripper or absorber + stripper. Set ideal stages and operating conditions in Settings. Recalculate after edits. Save workspace cases as JSON or export a text report.
 
-| Layer | Project |
-|-------|---------|
-| UI | `ScrubberDesigner.App` — WPF, Windows 11–style shell |
-| Domain | `ScrubberDesigner.Domain` — pure calculation engine (no UI) |
-| Tests | `ScrubberDesigner.Tests` — xUnit validation cases |
+The original calculator remains available for shortcut sizing, including Kremser and HTU/NTU calculations. Use the workspace for closed recycle. The two project formats are separate.
 
-## Requirements
+## Model boundaries
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download) (or matching runtime for published EXE)
-- Windows 10/11
+- Single solute equilibrium stages use constant carrier and solvent rates with variable total flows. Multiple solutes are independent dilute approximations limited to 1% combined inlet and outlet fractions. Unresolved stage balances and out-of-range equilibrium solutions are rejected.
+- Reactive mode accepts measured apparent equilibrium for one solute in one specified formulation at matching temperature and pressure. Users must verify the data and basis. No electrolyte speciation, reaction rates or validated amine package is supplied. Legacy amine estimates are screening assumptions.
+- The fixed loop uses clean stripping gas and a separate user-supplied stripper slope. The solvent rate is conserved. The liquid solute feed is an initial guess. The solver checks returning solute and overall balance within 500 iterations. Sensitivity holds lean loading fixed.
+- Tray capacity, efficiency and pressure loss, packing HETP and empirical flooding estimates are preliminary. Check peak traffic and vendor data independently. Loop hydraulics and thermal results cover the absorber.
+- Enter signed heat of solution in kJ/mol for each solute (negative for exothermic absorption). A zero disables thermal estimates. The liquid-only energy estimate uses constant heat capacity and does not update equilibrium with temperature. Cooling water uses 4.184 kJ/kg/K.
+- Results are for study and screening. Confirm property data, operating range and equipment performance independently before engineering use.
 
-## Run from source
+## Verification
 
-```powershell
-dotnet run --project src/ScrubberDesigner.App
-```
+Tests in tests/ScrubberDesigner.Tests include Wankat, Separation Process Engineering, 3rd ed., Ch. 12 (D19 stage count, Example 12-2 stripping outlet and Example 12-3 stage bracket), Smith, Van Ness et al., Introduction to Chemical Engineering Thermodynamics, 8th ed., Table 13.2 (CO₂ and H₂S in water), plus numerical checks for packing-height consistency, pinch, table limits and recycle closure. These checks cover specific cases only.
 
-## Tests
+## Build on Windows
 
-```powershell
-dotnet test
-```
-
-## Standalone EXE
+Use .NET 10 SDK, Python 3.12 and Inno Setup 6. From the repository root run in PowerShell
 
 ```powershell
-.\build_exe.ps1
+python -m pip install chemicals==1.3.3
+python build_catalog.py
+dotnet test tests/ScrubberDesigner.Tests -c Release
+./build_exe.ps1
+& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DScrubVersion=$((Get-Content VERSION -Raw).Trim())" setup.iss
 ```
 
-Output: `dist\ScrubberDesigner.exe`
-
-### App icon
-
-Put your icon at:
-
-```
-assets\icon.ico
-```
-
-Then rebuild. Same path as other projects in this folder.
-
-## Features
-
-- **Kremser** absorption/stripping factors (dilute)
-- **Stage-by-stage** material balances (higher concentration)
-- **NTU/HTU** packed design & rating (Colburn)
-- **Cascade** solvent circulation, lean/rich loadings, energy estimates
-- **Hydraulics** helpers (flood diameter, ΔP)
-- Design and rating modes
-- Henry’s law + Raoult/Antoine thermo; amine effective Henry for screening
-- Built-in presets and component library
-
-## Architecture
-
-Domain engine is fully decoupled from WPF so it can be unit-tested and reused.
-
-Legacy Python prototype (if present) lives under `legacy/python/` and is not required.
-
-## Engineering notes
-
-Amine cases use *effective* Henry constants — not full electrolyte VLE. Hydraulics are preliminary Eckert-style estimates. Validate critical designs with plant data or specialized simulators.
-
-## License
-
-MIT
+The Windows release workflow installs the build and runs a desktop smoke test before publishing. Catalog attribution is distributed with the application.

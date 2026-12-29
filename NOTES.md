@@ -1,1 +1,1 @@
-Rate a single reactive solute using supplied apparent equilibrium data with solvent, source and operating-condition checks.
+View absorber and stripper streams in a closed solvent loop, inspect recycle closure and export a reproducible report. The loop supports one physical solute with clean stripping gas.
