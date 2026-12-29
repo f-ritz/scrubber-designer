@@ -1,1 +1,1 @@
-Correct aqueous equilibrium data, transfer-unit conversion and failed-solve handling. Add Wankat and Van Ness checks.
+Add a component flow grid, offline chemical search and workspace projects.

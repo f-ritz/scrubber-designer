@@ -22,4 +22,6 @@
     <None Include="..\..\assets\icon.ico" Link="Assets\icon.ico" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\assets\icon.ico')" />
   </ItemGroup>
 
+  <ItemGroup><EmbeddedResource Include="library.gz" LogicalName="library.gz" Condition="Exists('library.gz')"/><None Update="LICENSE-chemicals.txt" CopyToOutputDirectory="PreserveNewest"/></ItemGroup>
 </Project>
+

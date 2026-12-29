@@ -23,7 +23,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        if(Environment.GetCommandLineArgs().Contains("--smoke")) Loaded += (_,_) => { RunCalculation(); Environment.Exit(_lastColumn?.Success==true?0:1); };
+        if(Environment.GetCommandLineArgs().Contains("--smoke")) Loaded += (_,_) => { new Studio().Test(); RunCalculation(); Environment.Exit(_lastColumn?.Success==true?0:1); };
         InputBindings.Add(new KeyBinding(new RelayCommand(RunCalculation), new KeyGesture(Key.F5)));
 
         foreach (var c in _svc.Library.List())
@@ -225,6 +225,7 @@ public partial class MainWindow : Window
         }
     }
 
+    private void StudioClick(object sender, RoutedEventArgs e) => new Studio { Owner=this }.Show();
     private void BtnCalculate_Click(object sender, RoutedEventArgs e) => RunCalculation();
 
     private void RunCalculation()
