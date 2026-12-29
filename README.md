@@ -37,3 +37,7 @@ dotnet test tests/ScrubberDesigner.Tests -c Release
 ```
 
 The Windows release workflow installs the build and runs a desktop smoke test before publishing. Catalog attribution is distributed with the application.
+
+## Textbook examples
+
+Open **Design workspace → Textbook Examples**. Select Wankat Example 12-1, 12-2, 12-3 or Problem 12.D19 to compare the solver and reference answers. **Open editable copy** starts a separate whole-stage rating study. Example 12-3 compares the rounded-up graphical result with the first stage count reaching 92% recovery.

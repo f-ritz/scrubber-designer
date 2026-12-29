@@ -22,7 +22,7 @@ public class FeedRow {
  public double HenryPa{get;set;}
  public double Slope{get;set;}=1;
 }
-public class Studio:Window {
+public partial class Studio:Window {
  readonly Controls.XyPlot graph=new();
  readonly DataGrid grid=new(){AutoGenerateColumns=true,CanUserAddRows=true,CanUserDeleteRows=true,MinHeight=175};
  readonly TextBox report=new(){IsReadOnly=true,AcceptsReturn=true,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto};
@@ -74,6 +74,7 @@ public class Studio:Window {
  top.Children.Add(new TextBlock{Text="Select a row and press Delete to remove it. Catalog selection supplies identity and MW only.",Margin=new Thickness(5)});
  grid.ItemsSource=feed;page.Children.Add(grid);
  Tab("Feed",page);Tab("Settings",new ScrollViewer{Content=spec});
+ AddExamples();
  Field("Equilibrium stages","5");Field("Pressure (bar abs)","2.0265");Field("Temperature (K)","298.15");
  spec.Children.Add(new TextBlock{Text="Use a slope, Henry pressure in Pa at the specified temperature, or an equilibrium table.\nTable format is x,y pairs separated by semicolons, starting at 0,0. Tables take precedence."});
  Field("Liquid density (kg/m³)","997");
@@ -224,7 +225,7 @@ public class Studio:Window {
  graph.SetData(curves,"Gas composition","Stage from top","Mole fraction");
  return string.Join(Environment.NewLine,lines);
  }
- public void Test(){if(library.Count<70000||Run().Length==0)throw new Exception("Workspace failed");
+ public void Test(){CheckExamples();if(library.Count<70000||Run().Length==0)throw new Exception("Workspace failed");
  method.SelectedIndex=2;
  if(!Run().Contains("Closed loop"))throw new Exception("Circuit failed");}
 }
