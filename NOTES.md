@@ -1,1 +1,1 @@
-Rate multiple independent dilute solutes, plot calculated gas profiles and report stage compositions and balance residuals.
+Compare preliminary tray and packed designs with editable capacity, pressure loss and packing inputs.

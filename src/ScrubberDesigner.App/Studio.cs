@@ -68,6 +68,16 @@ public class Studio:Window {
  Tab("Feed",page);Tab("Settings",new ScrollViewer{Content=spec});
  Field("Equilibrium stages","5");Field("Pressure (bar abs)","2.0265");Field("Temperature (K)","298.15");
  spec.Children.Add(new TextBlock{Text="Use a slope, Henry pressure in Pa at the specified temperature, or an equilibrium table.\nTable format is x,y pairs separated by semicolons, starting at 0,0. Tables take precedence."});
+ Field("Liquid density (kg/m³)","997");
+ Field("Fraction of flood","0.7");
+ Field("Tray efficiency","0.5");
+ Field("Tray spacing (m)","0.61");
+ Field("Tray capacity factor (m/s)","0.09");
+ Field("Active area fraction","0.85");
+ Field("Pressure loss (Pa/tray)","500");
+ Field("Packing HETP (m)","0.55");
+ Field("Packing factor","40");
+ Field("Liquid viscosity (Pa s)","0.001");
  Tab("Profiles",graph);
  results=new TabItem{Header="Report",Content=report};tabs.Items.Add(results);
  }
@@ -103,6 +113,25 @@ public class Studio:Window {
  for(int i=0;i<n;i++)lines.Add($"{i+1,5}   {a.Y[i],14:G8}   {a.X[i],14:G8}");
  }
  if(active.Length>1&&Math.Max(gasSum,liquidSum)>.01)throw new Exception("Outlet exceeds dilute multisolute limits.");
+ var temp=Read("Temperature (K)");
+ var mw=feed.Sum(x=>x.Gas*x.MW)/g;
+ var density=p*mw/(8314.462618*temp);
+ var rho=Read("Liquid density (kg/m³)");
+ var flood=Read("Fraction of flood");
+ var eff=Read("Tray efficiency");
+ var spacing=Read("Tray spacing (m)");
+ var cs=Read("Tray capacity factor (m/s)");
+ var area=Read("Active area fraction");
+ var trayDrop=Read("Pressure loss (Pa/tray)");
+ var hetp=Read("Packing HETP (m)");
+ var fp=Read("Packing factor");
+ var mu=Read("Liquid viscosity (Pa s)");
+ if(!(rho>density&&flood>0&&flood<1&&eff>0&&eff<=1&&spacing>0&&cs>0&&area>0&&area<=1&&trayDrop>0&&hetp>0&&fp>0&&mu>0))throw new Exception("Check hydraulic specifications.");
+ var trays=Math.Ceiling(n/eff);
+ var volume=g*8314.462618*temp/p/3600;
+ var diameter=Math.Sqrt(4*volume/(Math.PI*area*flood*cs*Math.Sqrt((rho-density)/density)));
+ var h=Hydraulics.Estimate(g,l,mw,feed.Sum(x=>x.Liquid*x.MW)/l,temp,p,new PackingSpec{HetpM=hetp,PackingFactorFp=fp},flood,n*hetp,null,null,rho,mu);
+ lines.Add($"\nPreliminary alternatives at inlet loads • confirm peak traffic separately\nTrays {trays}   Diameter {diameter:F3} m   Active height {(trays-1)*spacing:F3} m   Loss {trays*trayDrop/1000:F3} kPa\nPacking diameter {h.DiameterM:F3} m   Bed {h.PackingHeightM:F3} m   Loss {h.TotalPressureDropPa/1000:F3} kPa   Flood {h.FloodFraction:P1}");
  graph.SetData(curves,"Gas composition","Stage from top","Mole fraction");
  return string.Join(Environment.NewLine,lines);
  }

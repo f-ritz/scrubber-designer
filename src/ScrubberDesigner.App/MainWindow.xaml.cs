@@ -309,7 +309,7 @@ public partial class MainWindow : Window
             SolventFactor = ParseD(TxtFactor.Text),
             IsPacked = ChkPacked.IsChecked == true || method == EquilibriumMethod.NtuHtu,
             TrayEfficiency = ParseD(TxtTrayEff.Text),
-            Packing = new PackingSpec { HtuOgM = ParseD(TxtHtu.Text) },
+            Packing = new PackingSpec { HtuOlM = ParseD(TxtHtu.Text), HtuOgM = ParseD(TxtHtu.Text) },
             GasIn = new ProcessStream
             {
                 Name = "gas_in", Phase = "vapor",
@@ -418,12 +418,12 @@ public partial class MainWindow : Window
             Tile("Solvent rate L (calc.)", $"{col.LiquidInKmolH:G4} kmol/h");
             if (col.LMinKmolH is double lmin)
                 Tile("L_min (pinch)", $"{lmin:G4} kmol/h");
-            Tile("Ideal stages N", col.NStages.ToString("G4"));
+            if(col.NtuOg is null)Tile("Ideal stages N", col.NStages.ToString("G4"));else Tile("Transfer units OG",col.NtuOg.Value.ToString("G4"));
             if (col.Metrics.TryGetValue("n_real_trays", out var nReal))
                 Tile("Real trays (est.)", nReal.ToString("G3"));
             Tile("Absorption factor A", $"{col.AbsorptionFactor:G4}");
             Tile("Eq. slope m = y*/x", col.MEquilibriumSlope.ToString("G5"));
-            if (col.PackingHeightM is double z && z > 0)
+            if (col.NtuOg is not null && col.PackingHeightM is double z && z > 0)
                 Tile("Packing height Z", $"{z:G4} m");
             if (col.HeatOfAbsorptionW is double qa)
                 Tile("Q absorption (− = out)", $"{qa / 1e3:G4} kW");
