@@ -14,6 +14,7 @@ if (-not (Test-Path $icon)) {
 
 Write-Host "Publishing ScrubberDesigner.exe single-file self-contained..."
 dotnet publish (Join-Path $Root "src\ScrubberDesigner.App\ScrubberDesigner.App.csproj") `
+    -p:Version=$((Get-Content VERSION -Raw).Trim()) `
     -c Release `
     -r win-x64 `
     --self-contained true `
@@ -34,3 +35,4 @@ if (Test-Path $exe) {
 } else {
     throw "Publish failed: dist\ScrubberDesigner.exe not found."
 }
+

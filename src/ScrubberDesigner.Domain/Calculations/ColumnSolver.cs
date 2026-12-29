@@ -66,9 +66,9 @@ public static class ColumnSolver
                 for (var i = 1; i <= 199; i++)
                 {
                     var trial = StageByStage.Absorber(G, L, yIn, xIn, m, i);
-                    if (trial.YOut <= yOutTarget.Value + 1e-12) { res = trial; break; }
+                    if (trial.Success && trial.YOut <= yOutTarget.Value + 1e-12) { res = trial; break; }
                 }
-                res.Mode = mode;
+                if(res.YOut > yOutTarget.Value+1e-12) {res.Success=false;res.Messages.Add("Unmet target");} res.Mode = mode;
             }
             else res = StageByStage.Absorber(G, L, yIn, xIn, m, n);
         }
@@ -129,9 +129,9 @@ public static class ColumnSolver
                 for (var i = 1; i <= 199; i++)
                 {
                     var trial = StageByStage.Stripper(L, G, xIn, yIn, m, i);
-                    if (trial.XOut <= xOutTarget.Value + 1e-12) { res = trial; break; }
+                    if (trial.Success && trial.XOut <= xOutTarget.Value + 1e-12) { res = trial; break; }
                 }
-                res.Mode = mode;
+                if(res.XOut > xOutTarget.Value+1e-12) {res.Success=false;res.Messages.Add("Unmet target");} res.Mode = mode;
             }
             else res = StageByStage.Stripper(L, G, xIn, yIn, m, n);
         }
@@ -163,3 +163,4 @@ public static class ColumnSolver
         return res;
     }
 }
+

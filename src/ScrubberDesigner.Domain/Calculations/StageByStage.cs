@@ -91,7 +91,7 @@ public static class StageByStage
                 lPrev = lOut; xPrev = xOut;
             }
             if (maxDy < 1e-10) break;
-            if (iter == 199) res.Warnings.Add("Stage-by-stage absorber did not fully converge");
+            if (iter == 199) { res.Success=false; res.Messages.Add("Stage-by-stage absorber did not fully converge"); }
         }
 
         res.YOut = y[1]; res.XOut = x[n];
@@ -140,7 +140,7 @@ public static class StageByStage
                 lPrev = lOut; xPrev = xOut;
             }
             if (maxDx < 1e-10) break;
-            if (iter == 199) res.Warnings.Add("Stage-by-stage stripper did not fully converge");
+            if (iter == 199) { res.Success=false; res.Messages.Add("Stage-by-stage stripper did not fully converge"); }
         }
 
         res.XOut = x[n]; res.YOut = y[1];
@@ -152,3 +152,4 @@ public static class StageByStage
         return res;
     }
 }
+

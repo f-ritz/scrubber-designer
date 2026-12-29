@@ -23,6 +23,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        if(Environment.GetCommandLineArgs().Contains("--smoke")) Loaded += (_,_) => { RunCalculation(); Environment.Exit(_lastColumn?.Success==true?0:1); };
         InputBindings.Add(new KeyBinding(new RelayCommand(RunCalculation), new KeyGesture(Key.F5)));
 
         foreach (var c in _svc.Library.List())
@@ -542,3 +543,4 @@ internal sealed class RelayCommand : ICommand
     public event EventHandler? CanExecuteChanged;
 #pragma warning restore CS0067
 }
+

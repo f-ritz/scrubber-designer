@@ -10,8 +10,8 @@ public static class BuiltinLibrary
         var lib = new ComponentLibrary();
         void Add(Component c) => lib.Add(c, true);
 
-        Add(new Component { Id = "H2S", Name = "Hydrogen sulfide", Formula = "H2S", Mw = 34.081, Tc = 373.4, Pc = 8963000, Omega = 0.09, AntoineA = 4.52887, AntoineB = 958.587, AntoineC = 0.539, HenryHrefPa = 5.43e8, HenryTrefK = 298.15, HenryDhJMol = -18000, HeatOfAbsorptionJMol = -38000, DensityLiquidKgM3 = 993, Source = "Sander Henry; NIST Antoine", Tags = { "acid_gas", "solute" } });
-        Add(new Component { Id = "CO2", Name = "Carbon dioxide", Formula = "CO2", Mw = 44.01, Tc = 304.13, Pc = 7377300, Omega = 0.224, AntoineA = 6.81228, AntoineB = 1301.679, AntoineC = -3.494, HenryHrefPa = 1.63e9, HenryTrefK = 298.15, HenryDhJMol = -19900, HeatOfAbsorptionJMol = -60000, Source = "Sander Henry", Tags = { "acid_gas", "solute" } });
+        Add(new Component { Id = "H2S", Name = "Hydrogen sulfide", Formula = "H2S", Mw = 34.081, Tc = 373.4, Pc = 8963000, Omega = 0.09, AntoineA = 4.52887, AntoineB = 958.587, AntoineC = 0.539, HenryHrefPa = 5.50e7, HenryTrefK = 298.15, HenryDhJMol = -18000, HeatOfAbsorptionJMol = -38000, DensityLiquidKgM3 = 993, Source = "Van Ness Table 13.2; NIST Antoine", Tags = { "acid_gas", "solute" } });
+        Add(new Component { Id = "CO2", Name = "Carbon dioxide", Formula = "CO2", Mw = 44.01, Tc = 304.13, Pc = 7377300, Omega = 0.224, AntoineA = 6.81228, AntoineB = 1301.679, AntoineC = -3.494, HenryHrefPa = 1.67e8, HenryTrefK = 298.15, HenryDhJMol = -19900, HeatOfAbsorptionJMol = -60000, Source = "Van Ness Table 13.2", Tags = { "acid_gas", "solute" } });
         Add(new Component { Id = "SO2", Name = "Sulfur dioxide", Formula = "SO2", Mw = 64.066, HenryHrefPa = 4e6, HenryTrefK = 298.15, HenryDhJMol = -26000, HeatOfAbsorptionJMol = -50000, Tags = { "acid_gas", "solute" } });
         Add(new Component { Id = "NH3", Name = "Ammonia", Formula = "NH3", Mw = 17.031, AntoineA = 4.86886, AntoineB = 1113.928, AntoineC = -10.409, HenryHrefPa = 1.6e5, HenryTrefK = 298.15, HenryDhJMol = -34000, HeatOfAbsorptionJMol = -35000, Tags = { "solute" } });
         Add(new Component { Id = "N2", Name = "Nitrogen", Formula = "N2", Mw = 28.014, HenryHrefPa = 8.6e9, Tags = { "carrier" } });
@@ -30,8 +30,8 @@ public static class BuiltinLibrary
 
     public static Dictionary<(string, string), HenryParams> HenryOverrides() => new()
     {
-        [("H2S", "H2O")] = new() { HrefPa = 5.43e8, TrefK = 298.15, DhJMol = -18000 },
-        [("CO2", "H2O")] = new() { HrefPa = 1.63e9, TrefK = 298.15, DhJMol = -19900 },
+        [("H2S", "H2O")] = new() { HrefPa = 5.50e7, TrefK = 298.15, DhJMol = -18000 },
+        [("CO2", "H2O")] = new() { HrefPa = 1.67e8, TrefK = 298.15, DhJMol = -19900 },
         [("SO2", "H2O")] = new() { HrefPa = 4e6, TrefK = 298.15, DhJMol = -26000 },
         [("NH3", "H2O")] = new() { HrefPa = 1.6e5, TrefK = 298.15, DhJMol = -34000 },
         // Effective amine constants (screening, not full electrolyte VLE)
@@ -188,3 +188,4 @@ public static class BuiltinLibrary
 }
 
 public sealed record PresetInfo(string Id, string Name, string Description, SystemType SystemType);
+

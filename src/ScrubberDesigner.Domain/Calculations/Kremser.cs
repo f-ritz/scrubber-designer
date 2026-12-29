@@ -72,7 +72,7 @@ public static class Kremser
         {
             if (A <= 1 + 1e-12)
                 throw new InvalidOperationException("Target recovery requires A > 1 for finite stages near complete absorption.");
-            return 1e6;
+            throw new InvalidOperationException("Target reaches or crosses the equilibrium pinch.");
         }
         if (phi <= 0) return 0;
         if (Math.Abs(A - 1) < 1e-12) return phi / (1 - phi);
@@ -92,7 +92,7 @@ public static class Kremser
         {
             if (S <= 1 + 1e-12)
                 throw new InvalidOperationException("Target strip recovery requires S > 1 for finite stages near complete stripping.");
-            return 1e6;
+            throw new InvalidOperationException("Target reaches or crosses the equilibrium pinch.");
         }
         if (phi <= 0) return 0;
         if (Math.Abs(S - 1) < 1e-12) return phi / (1 - phi);
@@ -365,7 +365,7 @@ public static class Kremser
             res.YOut = yOut;
             res.GasOutKmolH = G;
             res.LiquidOutKmolH = L;
-            BuildLines(xIn, xOut, yIn, yOut, m, out var ox, out var oy, out var ex, out var ey);
+            BuildLines(xIn, xOut, yOut, yIn, m, out var ox, out var oy, out var ex, out var ey);
             res.OperatingLineX = ox; res.OperatingLineY = oy;
             res.EquilibriumLineX = ex; res.EquilibriumLineY = ey;
             FillProfile(res, xIn, xOut, yOut, yIn, m);
@@ -394,3 +394,4 @@ public static class Kremser
         }
     }
 }
+

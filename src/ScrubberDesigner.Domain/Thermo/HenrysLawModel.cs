@@ -33,7 +33,7 @@ public sealed class HenrysLawModel : ThermoModelBase
             return FromParams(ov, temperatureK);
 
         var solute = Library.Get(soluteId);
-        if (solute.HenryHrefPa is double href)
+        if (key.Item2 == "H2O" && solute.HenryHrefPa is double href)
         {
             return FromParams(new HenryParams
             {
@@ -67,3 +67,4 @@ public sealed class HenryParams
     public double TrefK { get; set; } = 298.15;
     public double DhJMol { get; set; }
 }
+

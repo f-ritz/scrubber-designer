@@ -71,7 +71,7 @@ public static class NtuHtu
                 var yOut = Math.Clamp(yOutTarget.Value, 0, yIn);
                 var nOg = NtuOgColburn(A, yIn, yOut, xIn, m);
                 res.NtuOg = nOg;
-                res.NtuOl = nOg * A;
+                res.NtuOl = nOg / A;
                 res.PackingHeightM = hOg * nOg;
                 res.YOut = yOut;
                 res.Recovery = yIn > 0 ? (yIn - yOut) / yIn : 0;
@@ -87,7 +87,7 @@ public static class NtuHtu
                 }
                 var nOg = packingHeightM.Value / hOg;
                 res.NtuOg = nOg;
-                res.NtuOl = nOg * A;
+                res.NtuOl = nOg / A;
                 res.PackingHeightM = packingHeightM;
                 res.YOut = YOutFromNtu(A, nOg, yIn, xIn, m);
                 res.Recovery = yIn > 0 ? (yIn - res.YOut) / yIn : 0;
@@ -95,7 +95,7 @@ public static class NtuHtu
             }
             res.GasOutKmolH = G;
             res.LiquidOutKmolH = L;
-            res.NStages = res.NtuOg ?? 0;
+            if (!double.IsFinite(res.PackingHeightM ?? double.NaN)) throw new InvalidOperationException("Infinite packing height");
             res.OperatingLineX = new List<double> { res.XIn, res.XOut };
             res.OperatingLineY = new List<double> { res.YOut, res.YIn };
             var xmax = Math.Max(Math.Max(res.XOut, res.XIn), 1e-9) * 1.1;
@@ -157,7 +157,7 @@ public static class NtuHtu
                 var xOut = Math.Clamp(xOutTarget.Value, 0, xIn);
                 var nOl = NtuOl(S, xIn, xOut, yIn);
                 res.NtuOl = nOl;
-                res.NtuOg = S > 0 ? nOl / S : nOl;
+                res.NtuOg = S > 0 ? nOl * S : nOl;
                 res.PackingHeightM = hOl * nOl;
                 res.XOut = xOut;
                 res.Recovery = xIn > 0 ? (xIn - xOut) / xIn : 0;
@@ -188,11 +188,11 @@ public static class NtuHtu
                 res.XOut = Math.Max(0, xOut);
                 res.Recovery = xIn > 0 ? (xIn - res.XOut) / xIn : 0;
                 res.YOut = yIn + (L / G) * (xIn - res.XOut);
-                res.NtuOg = S > 0 ? nOl / S : nOl;
+                res.NtuOg = S > 0 ? nOl * S : nOl;
             }
             res.GasOutKmolH = G;
             res.LiquidOutKmolH = L;
-            res.NStages = res.NtuOl ?? 0;
+            if (!(res.PackingHeightM >= 0) || !double.IsFinite(res.PackingHeightM.Value)) throw new InvalidOperationException("Invalid packing height");
             res.Messages.Add($"NTU/HTU stripper: N_OL={res.NtuOl:G3}, Z={res.PackingHeightM:G3} m, recovery={res.Recovery:P2}");
         }
         catch (Exception ex)
@@ -203,3 +203,4 @@ public static class NtuHtu
         return res;
     }
 }
+
