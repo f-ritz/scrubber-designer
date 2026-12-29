@@ -1,1 +1,1 @@
-Estimate liquid temperature changes, isothermal duty and cooling water from supplied solution heats. Compare recovery at adjacent stage counts.
+Rate a single reactive solute using supplied apparent equilibrium data with solvent, source and operating-condition checks.

@@ -17,6 +17,7 @@ public class FeedRow {
  public double Liquid{get;set;}
  public bool Transfer{get;set;}
  public string Table{get;set;}="";
+ public bool Reactive{get;set;}
  public double HeatKJMol{get;set;}
  public double HenryPa{get;set;}
  public double Slope{get;set;}=1;
@@ -81,6 +82,11 @@ public class Studio:Window {
  Field("Liquid viscosity (Pa s)","0.001");
  Field("Liquid Cp (kJ/kg/K)","4.18");
  Field("Utility water rise (K)","10");
+ spec.Children.Add(new TextBlock{Text="Reactive mode requires measured apparent x,y data for the exact solvent formulation. Use one premixed solvent row.",TextWrapping=TextWrapping.Wrap});
+ Field("Data source / formulation","");
+ Field("Solvent row name","");
+ Field("Data temperature (K)","");
+ Field("Data pressure (bar abs)","");
  Tab("Profiles",graph);
  results=new TabItem{Header="Report",Content=report};tabs.Items.Add(results);
  }
@@ -108,6 +114,14 @@ public class Studio:Window {
  var heat=new double[(int)n];
  foreach(var r in active){
  if(!double.IsFinite(r.HenryPa)||r.HenryPa<0|| (method.SelectedIndex==0?r.Gas:r.Liquid)<=0)throw new Exception("Check feed and Henry pressure for "+r.Chemical);
+ if(r.Reactive){
+ var solvent=fields["Solvent row name"].Text.Trim();
+ var source=fields["Data source / formulation"].Text.Trim();
+ if(active.Length!=1||string.IsNullOrWhiteSpace(r.Table)||string.IsNullOrWhiteSpace(source)||feed.Count(f=>!f.Transfer&&f.Liquid>0)!=1||!feed.Any(f=>!f.Transfer&&f.Liquid>0&&f.Chemical.Equals(solvent,StringComparison.OrdinalIgnoreCase))||Read("Data temperature (K)")!=Read("Temperature (K)")||Read("Data pressure (bar abs)")!=Read("Pressure (bar abs)"))throw new Exception("Reactive mode needs one solute, matching solvent name, measured table, source, temperature and pressure.");
+ var end=r.Table.Split(';',StringSplitOptions.RemoveEmptyEntries).Last().Split(',');
+ if(r.Liquid/l>double.Parse(end[0],System.Globalization.CultureInfo.InvariantCulture))throw new Exception("Liquid inlet exceeds measured loading.");
+ lines.Add($"Apparent equilibrium in {solvent} • {source} • user data, no kinetic or speciation model");
+ }
  var result=Contact.Rate(g,l,r.Gas/g,r.Liquid/l,(int)n,Contact.Inverse(r.Table,r.HenryPa>0?r.HenryPa/p:r.Slope),method.SelectedIndex==1);
  gasSum+=result.YOut;liquidSum+=result.XOut;
  lines.Add($"\n{r.Chemical}   Recovery {result.Recovery:P4}   Gas outlet {result.YOut:G8}   Liquid outlet {result.XOut:G8}   Balance error {result.Metrics["residual"]:G4} kmol/h");
